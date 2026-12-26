@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "भूमित्र (BhuMitra) - Digital Guniya & Plot Calculator",
+  "version": "1.0.0",
+  "description": "भूमित्र (BhuMitra): Precision plot length, width, and area calculator for UP Bhunaksha using Metric (1:4000), Gunter (1:3960), and 55-Gaj standards.",
+  "icons": {
+    "16": "assets/BhuMitra.png",
+    "32": "assets/BhuMitra.png",
+    "48": "assets/BhuMitra.png",
+    "128": "assets/BhuMitra.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/BhuMitra.png",
+      "32": "assets/BhuMitra.png",
+      "48": "assets/BhuMitra.png",
+      "128": "assets/BhuMitra.png"
+    },
+    "default_title": "भूमित्र (BhuMitra)"
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://upbhunaksha.gov.in/*"
+  ],
+  "background": {
+    "service_worker": "background/serviceWorker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://upbhunaksha.gov.in/*"],
+      "js": ["content/injector.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/BhuMitra.png",
+        "assets/opencv.wasm",
+        "assets/pdf.worker.min.mjs",
+        "content/pageBridge.js"
+      ],
+      "matches": ["https://upbhunaksha.gov.in/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# TypeScript & test artifacts
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
